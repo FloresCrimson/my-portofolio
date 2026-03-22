@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ado Davin Pradana — Growth & Web3 Strategist</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg2: #111118;
+    --bg3: #16161f;
+    --card: #1a1a25;
+    --border: rgba(255,255,255,0.07);
+    --border2: rgba(255,255,255,0.12);
+    --accent: #6c63ff;
+    --accent2: #a78bfa;
+    --accent3: #38bdf8;
+    --text: #f0eeff;
+    --muted: #8b89a8;
+    --soft: #c4c2dd;
+    --green: #34d399;
+    --amber: #fbbf24;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* === NOISE OVERLAY === */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
+
+  /* === NAV === */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(10,10,15,0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.04em;
+    color: var(--text);
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--accent2); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-cta {
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--accent2);
+    background: rgba(108,99,255,0.1);
+    border: 1px solid rgba(167,139,250,0.3);
+    padding: 0.5rem 1.2rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .nav-cta:hover {
+    background: rgba(108,99,255,0.2);
+    border-color: var(--accent2);
+  }
+
+  /* === SECTIONS === */
+  section { position: relative; z-index: 1; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 2.5rem; }
+
+  /* === HERO === */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 7rem 0 4rem;
+    overflow: hidden;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--green);
+    background: rgba(52,211,153,0.08);
+    border: 1px solid rgba(52,211,153,0.2);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .badge-dot {
+    width: 6px; height: 6px;
+    background: var(--green);
+    border-radius: 50%;
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 5.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+    color: var(--text);
+  }
+  .hero-name .line2 {
+    display: block;
+    background: linear-gradient(135deg, var(--accent2), var(--accent3));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-tagline {
+    font-size: 1.1rem;
+    font-weight: 300;
+    color: var(--soft);
+    margin-bottom: 2rem;
+    max-width: 440px;
+    line-height: 1.7;
+  }
+  .hero-tagline strong { font-weight: 500; color: var(--text); }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 3rem; }
+  .btn-primary {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 500;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border: none;
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: opacity 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-outline {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 400;
+    color: var(--soft);
+    background: transparent;
+    border: 1px solid var(--border2);
+    padding: 0.75rem 1.75rem;
+    border-radius: 100px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--accent2); color: var(--accent2); }
+  .hero-stats {
+    display: flex;
+    gap: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid var(--border);
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1;
+  }
+  .stat-num span { color: var(--accent2); }
+  .stat-label {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 0.2rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+
+  /* Hero right: floating card */
+  .hero-visual {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+  .float-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.2rem 1.5rem;
+    transition: transform 0.3s;
+  }
+  .float-card:hover { transform: translateY(-3px); }
+  .float-card-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+  .float-card-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .float-card-sub { font-size: 0.82rem; color: var(--muted); margin-top: 0.15rem; }
+  .float-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    font-weight: 500;
+    margin-top: 0.5rem;
+    letter-spacing: 0.04em;
+  }
+  .tag-green { background: rgba(52,211,153,0.1); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+  .tag-purple { background: rgba(167,139,250,0.1); color: var(--accent2); border: 1px solid rgba(167,139,250,0.2); }
+  .tag-blue { background: rgba(56,189,248,0.1); color: var(--accent3); border: 1px solid rgba(56,189,248,0.2); }
+  .card-row { display: flex; gap: 1rem; }
+  .card-row .float-card { flex: 1; }
+
+  /* Glowing orbs */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    z-index: -1;
+  }
+  .orb1 {
+    width: 400px; height: 400px;
+    background: rgba(108,99,255,0.15);
+    top: -100px; left: -100px;
+  }
+  .orb2 {
+    width: 300px; height: 300px;
+    background: rgba(56,189,248,0.1);
+    bottom: 0; right: -50px;
+  }
+
+  /* === SECTION COMMON === */
+  .section-label {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent2);
+    margin-bottom: 0.75rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .section-desc {
+    font-size: 1rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+  }
+  .section-header { margin-bottom: 3rem; }
+
+  /* === ABOUT === */
+  #about { padding: 7rem 0; }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: start;
+  }
+  .about-text p {
+    font-size: 1rem;
+    color: var(--soft);
+    line-height: 1.8;
+    margin-bottom: 1.2rem;
+  }
+  .about-text p strong { color: var(--text); font-weight: 500; }
+  .about-langs {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .lang-badge {
+    font-size: 0.8rem;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    border: 1px solid var(--border2);
+    color: var(--soft);
+  }
+  .cert-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .cert-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    background: rgba(56,189,248,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .cert-name { font-size: 0.9rem; font-weight: 500; color: var(--text); }
+  .cert-issuer { font-size: 0.78rem; color: var(--muted); margin-top: 0.15rem; }
+
+  /* === EXPERIENCE === */
+  #experience { padding: 7rem 0; background: var(--bg2); }
+  .exp-timeline { display: flex; flex-direction: column; gap: 1.5rem; }
+  .exp-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    transition: border-color 0.2s, transform 0.2s;
+    cursor: default;
+  }
+  .exp-card:hover {
+    border-color: var(--border2);
+    transform: translateX(4px);
+  }
+  .exp-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .exp-company {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .exp-period {
+    font-size: 0.78rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .exp-role {
+    font-size: 0.88rem;
+    color: var(--accent2);
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+  .exp-bullets li {
+    font-size: 0.88rem;
+    color: var(--soft);
+    padding-left: 1.2rem;
+    position: relative;
+    line-height: 1.6;
+  }
+  .exp-bullets li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 5px; height: 5px;
+    background: var(--accent);
+    border-radius: 50%;
+  }
+  .exp-tags { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 1rem; }
+  .exp-tag {
+    font-size: 0.72rem;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.65rem;
+    border-radius: 100px;
+  }
+  .exp-divider {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0.5rem 0;
+  }
+  .exp-divider-line { flex: 1; height: 1px; background: var(--border); }
+  .exp-divider-label {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+
+  /* === SKILLS === */
+  #skills { padding: 7rem 0; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .skill-group {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .skill-group:hover { border-color: var(--border2); }
+  .skill-group-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .skill-group-title::before {
+    content: '';
+    width: 8px; height: 8px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-pill {
+    font-size: 0.8rem;
+    color: var(--soft);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 0.3rem 0.75rem;
+    border-radius: 100px;
+    transition: all 0.15s;
+  }
+  .skill-pill:hover {
+    background: rgba(108,99,255,0.1);
+    border-color: rgba(167,139,250,0.3);
+    color: var(--accent2);
+  }
+
+  /* === CONTACT === */
+  #contact { padding: 7rem 0; background: var(--bg2); }
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 24px;
+    padding: 3.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+  .contact-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(108,99,255,0.1) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .contact-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+  .contact-desc { font-size: 1rem; color: var(--muted); max-width: 380px; margin: 0 auto 2rem; line-height: 1.7; }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+  .contact-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--soft);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 0.65rem 1.25rem;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+  .contact-link:hover {
+    background: rgba(108,99,255,0.1);
+    border-color: rgba(167,139,250,0.3);
+    color: var(--accent2);
+  }
+  .contact-link svg { width: 15px; height: 15px; }
+
+  /* === FOOTER === */
+  footer {
+    padding: 2rem 0;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  /* === SCROLL ANIMATIONS === */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  .fade-up:nth-child(2) { transition-delay: 0.1s; }
+  .fade-up:nth-child(3) { transition-delay: 0.2s; }
+  .fade-up:nth-child(4) { transition-delay: 0.3s; }
+
+  /* === MOBILE === */
+  @media (max-width: 768px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero-grid, .about-grid { grid-template-columns: 1fr; }
+    .hero-visual { display: none; }
+    .container { padding: 0 1.5rem; }
+    .contact-card { padding: 2rem 1.5rem; }
+    nav { padding: 1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">ADO <span>DAVIN</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:adodavin@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="container">
+    <div class="hero-grid">
+      <div>
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          Available for new opportunities
+        </div>
+        <h1 class="hero-name">
+          Ado Davin
+          <span class="line2">Pradana</span>
+        </h1>
+        <p class="hero-tagline">
+          <strong>Growth Strategist & Web3 Builder</strong> — driving community, partnerships, and exponential user acquisition across Southeast Asia.
+        </p>
+        <div class="hero-btns">
+          <a href="#experience" class="btn-primary">View Experience</a>
+          <a href="#contact" class="btn-outline">Let's connect</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-num">130<span>K+</span></div>
+            <div class="stat-label">Users onboarded</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">$500<span>M+</span></div>
+            <div class="stat-label">Trading volume</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-num">5<span>+</span></div>
+            <div class="stat-label">Years in Web3</div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="float-card">
+          <div class="float-card-label">Current Role</div>
+          <div class="float-card-val">Ambassador Program Coordinator</div>
+          <div class="float-card-sub">Arbitrum Indonesia</div>
+          <span class="float-tag tag-green">● Active</span>
+        </div>
+        <div class="card-row">
+          <div class="float-card">
+            <div class="float-card-label">Community Scale</div>
+            <div class="float-card-val">600+</div>
+            <div class="float-card-sub">Program applicants</div>
+            <span class="float-tag tag-purple">Indonesia #1</span>
+          </div>
+          <div class="float-card">
+            <div class="float-card-label">KOL Campaigns</div>
+            <div class="float-card-val">SEA</div>
+            <div class="float-card-sub">3+ countries managed</div>
+            <span class="float-tag tag-blue">Tier-1</span>
+          </div>
+        </div>
+        <div class="float-card">
+          <div class="float-card-label">Also</div>
+          <div class="float-card-val">Director @ CMPlus</div>
+          <div class="float-card-sub">Samsung · Sony Music · Meta Music · WEMIX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-text fade-up">
+        <p class="section-label">About</p>
+        <h2 class="section-title">Building at the frontier of Web3 &amp; Growth</h2>
+        <p>I'm a <strong>Growth Manager and Web3 strategist</strong> based in Indonesia, with a track record of scaling communities, onboarding hundreds of thousands of users, and driving significant trading volumes across Southeast Asia.</p>
+        <p>From running <strong>campus blockchain workshops</strong> for the Indonesian military to orchestrating influencer campaigns that crossed $500M in trading volume — I thrive at the intersection of technology, community, and market strategy.</p>
+        <p>I speak fluent <strong>English and Bahasa Indonesia</strong> and have worked with partners across Indonesia, Malaysia, Philippines, Thailand, Singapore, and India.</p>
+        <div class="about-langs">
+          <span class="lang-badge">🇮🇩 Bahasa Indonesia</span>
+          <span class="lang-badge">🇬🇧 English</span>
+        </div>
+      </div>
+      <div class="fade-up">
+        <p class="section-label" style="margin-bottom:1rem;">Certifications</p>
+        <div class="cert-card">
+          <div class="cert-icon">🎓</div>
+          <div>
+            <div class="cert-name">Fundamentals of Digital Marketing</div>
+            <div class="cert-issuer">Google · 2022 · ID: TCJ-34S-EPJ</div>
+          </div>
+        </div>
+        <div class="cert-card">
+          <div class="cert-icon">📱</div>
+          <div>
+            <div class="cert-name">Social Media Management</div>
+            <div class="cert-issuer">Great Learning · 2022</div>
+          </div>
+        </div>
+        <p class="section-label" style="margin-top:2rem; margin-bottom:1rem;">Key Partnerships</p>
+        <div style="display:flex; flex-wrap:wrap; gap:0.6rem;">
+          <span class="float-tag tag-blue">Bitget</span>
+          <span class="float-tag tag-purple">MEXC</span>
+          <span class="float-tag tag-purple">Pintu</span>
+          <span class="float-tag tag-blue">Arbitrum Foundation</span>
+          <span class="float-tag tag-green">Kemenparekraf</span>
+          <span class="float-tag tag-green">Samsung Global</span>
+          <span class="float-tag tag-blue">Sony Music</span>
+          <span class="float-tag tag-purple">Meta Music</span>
+          <span class="float-tag tag-green">Bappenas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="section-label">Experience</p>
+      <h2 class="section-title">Where I've made an impact</h2>
+      <p class="section-desc">From Web3 ecosystems to government partnerships — building growth at every level.</p>
+    </div>
+    <div class="exp-timeline">
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Arbitrum Indonesia</div>
+          <div class="exp-period">Jul 2025 – Present</div>
+        </div>
+        <div class="exp-role">Ambassador Program Coordinator</div>
+        <ul class="exp-bullets">
+          <li>Built and led a 50+ member Ambassador team, growing the pipeline to 600+ applicants — one of the largest in the Arbitrum ecosystem.</li>
+          <li>Drove community growth through Arbimix Indonesia, Twitter Spaces, and AMAs, resulting in partnerships with Bitget, Pintu, MEXC, and more.</li>
+          <li>Ran campus events with 100+ participants at ~$300 per event, far outperforming regional benchmarks.</li>
+          <li>Helped position Indonesia as one of the fastest-growing ARB communities in Asia.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Community Building</span>
+          <span class="exp-tag">Event Management</span>
+          <span class="exp-tag">Ambassador Programs</span>
+          <span class="exp-tag">Web3</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Qualoo Network</div>
+          <div class="exp-period">2024 – Present</div>
+        </div>
+        <div class="exp-role">Growth Manager</div>
+        <ul class="exp-bullets">
+          <li>Accelerated mainstream adoption in Indonesia through GTM strategy, localized campaigns, and community partnerships — achieving 100K+ user growth.</li>
+          <li>Boosted DAUs via data-driven onboarding and region-specific content personalization.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">GTM Strategy</span>
+          <span class="exp-tag">User Growth</span>
+          <span class="exp-tag">Localization</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">EdgeX</div>
+          <div class="exp-period">2024</div>
+        </div>
+        <div class="exp-role">Business Development</div>
+        <ul class="exp-bullets">
+          <li>Managed and scaled KOL partnerships across Tier-1 and regional influencers in SEA and India.</li>
+          <li>Surpassed $500M+ in cumulative trading volume within 3 months through influencer collaborations and performance-based incentives.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">KOL Management</span>
+          <span class="exp-tag">Business Development</span>
+          <span class="exp-tag">$500M+ Volume</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Pintu Exchange</div>
+          <div class="exp-period">2023 – 2024</div>
+        </div>
+        <div class="exp-role">Marketing & Growth Manager</div>
+        <ul class="exp-bullets">
+          <li>Led onboarding of 130,000+ users to Vera AI by Fiverse in under 4 months via multi-channel campaigns, airdrops, and wallet-connect funnels.</li>
+          <li>Designed gamified onboarding and referral programs that accelerated adoption and daily engagement.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">130K+ Users</span>
+          <span class="exp-tag">Gamification</span>
+          <span class="exp-tag">DeFi</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Zabava Labs</div>
+          <div class="exp-period">2023</div>
+        </div>
+        <div class="exp-role">Country Growth Manager</div>
+        <ul class="exp-bullets">
+          <li>Directed a national crypto literacy initiative with Kemenparekraf across 12 top universities in Indonesia.</li>
+          <li>Onboarded 1,000+ students to Algorand wallets through workshops, bootcamps, and gamified learning.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Education</span>
+          <span class="exp-tag">Algorand</span>
+          <span class="exp-tag">Government Partnership</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">EnjinStarter</div>
+          <div class="exp-period">2022 – 2023</div>
+        </div>
+        <div class="exp-role">Business Partnership Manager</div>
+        <ul class="exp-bullets">
+          <li>Ran Blockchain Basics Workshop for the Indonesian National Armed Forces (TNI) — earned official commendation from TNI Education Command.</li>
+          <li>Secured collaboration with Bappenas Head of Operations to design a blockchain-based carbon-credit platform aligned with Indonesia's net-zero 2060 goals.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Government Relations</span>
+          <span class="exp-tag">Blockchain</span>
+          <span class="exp-tag">Sustainability</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Hyfen</div>
+          <div class="exp-period">2021 – 2022</div>
+        </div>
+        <div class="exp-role">Growth Lead</div>
+        <ul class="exp-bullets">
+          <li>Grew Discord and Telegram communities via daily AMAs, meme contests, and gamification.</li>
+          <li>Organized a gaming tournament drawing 10K+ live viewers; organically onboarded 5K+ new players.</li>
+          <li>Conducted GameFi workshops at 8 universities and established campus guilds, onboarding 7K+ players.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">GameFi</span>
+          <span class="exp-tag">Discord</span>
+          <span class="exp-tag">Community</span>
+        </div>
+      </div>
+
+      <div class="exp-divider">
+        <div class="exp-divider-line"></div>
+        <div class="exp-divider-label">Side Projects</div>
+        <div class="exp-divider-line"></div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">CMPlus</div>
+          <div class="exp-period">Dec 2022 – Present</div>
+        </div>
+        <div class="exp-role">Director · APAC</div>
+        <ul class="exp-bullets">
+          <li>Executed brand marketing campaigns across SEA for Samsung Global, WEMIX, Sony Music, Meta Music, and Web3 projects — consistently above KPI.</li>
+          <li>Managed SEA KOL operations across Indonesia, Malaysia, Philippines, and Thailand.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Brand Marketing</span>
+          <span class="exp-tag">KOL Ops</span>
+          <span class="exp-tag">SEA</span>
+        </div>
+      </div>
+
+      <div class="exp-card fade-up">
+        <div class="exp-header">
+          <div class="exp-company">Mirage Defence</div>
+          <div class="exp-period">Aug 2025 – Present</div>
+        </div>
+        <div class="exp-role">Business Development</div>
+        <ul class="exp-bullets">
+          <li>Representing multinational defense tech products — cybersecurity, tactical helmets, night vision, drone technology — across Indonesia.</li>
+          <li>Facilitating communication between Indonesian government stakeholders and international companies.</li>
+        </ul>
+        <div class="exp-tags">
+          <span class="exp-tag">Defence Tech</span>
+          <span class="exp-tag">Government Relations</span>
+          <span class="exp-tag">BD</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-header fade-up">
+      <p class="section-label">Skills</p>
+      <h2 class="section-title">What I bring to the table</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Growth & Acquisition</div>
+        <div class="skill-pills">
+          <span class="skill-pill">User Growth</span>
+          <span class="skill-pill">Acquisition Strategy</span>
+          <span class="skill-pill">Referral Programs</span>
+          <span class="skill-pill">Gamification</span>
+          <span class="skill-pill">Onboarding Funnels</span>
+          <span class="skill-pill">Data-Driven Growth</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Community & Partnerships</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Community Building</span>
+          <span class="skill-pill">Ambassador Programs</span>
+          <span class="skill-pill">Partnership Development</span>
+          <span class="skill-pill">KOL Management</span>
+          <span class="skill-pill">Discord / Telegram</span>
+          <span class="skill-pill">AMAs</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Web3 & Blockchain</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Web3 Ecosystem</span>
+          <span class="skill-pill">DeFi</span>
+          <span class="skill-pill">GameFi</span>
+          <span class="skill-pill">NFT</span>
+          <span class="skill-pill">Algorand</span>
+          <span class="skill-pill">Arbitrum</span>
+          <span class="skill-pill">Smart Contracts</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Marketing & Campaigns</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Digital Marketing</span>
+          <span class="skill-pill">Content Personalization</span>
+          <span class="skill-pill">Event Planning</span>
+          <span class="skill-pill">Brand Campaigns</span>
+          <span class="skill-pill">Social Media</span>
+          <span class="skill-pill">SEA Market</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Leadership & Strategy</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Team Leadership</span>
+          <span class="skill-pill">GTM Strategy</span>
+          <span class="skill-pill">Cross-Functional Ops</span>
+          <span class="skill-pill">Public Speaking</span>
+          <span class="skill-pill">Stakeholder Relations</span>
+        </div>
+      </div>
+      <div class="skill-group fade-up">
+        <div class="skill-group-title">Regional Expertise</div>
+        <div class="skill-pills">
+          <span class="skill-pill">Indonesia</span>
+          <span class="skill-pill">Malaysia</span>
+          <span class="skill-pill">Philippines</span>
+          <span class="skill-pill">Thailand</span>
+          <span class="skill-pill">India</span>
+          <span class="skill-pill">Singapore</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="contact-card fade-up">
+      <p class="section-label">Contact</p>
+      <h2 class="contact-title">Let's build something together</h2>
+      <p class="contact-desc">Whether it's a growth partnership, Web3 project, or community initiative across SEA — I'd love to connect.</p>
+      <div class="contact-links">
+        <a href="mailto:adodavin@gmail.com" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 6 10-6"/></svg>
+          adodavin@gmail.com
+        </a>
+        <a href="tel:+6281330916073" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.89 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.8 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 9a16 16 0 0 0 6.29 6.29l1.8-1.34a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          +62 813 3091 6073
+        </a>
+        <a href="https://www.linkedin.com/in/ado-davin-2a5129212/" target="_blank" class="contact-link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+          LinkedIn
+        </a>
+      </div>
+      <a href="mailto:adodavin@gmail.com" class="btn-primary">Send me a message ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <p>© 2025 Ado Davin Pradana · Growth Strategist & Web3 Builder · Indonesia</p>
+  </div>
+</footer>
+
+<script>
+  // Scroll animation
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  // Active nav link
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('.nav-links a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(s => {
+      if (window.scrollY >= s.offsetTop - 120) current = s.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === '#'+current ? 'var(--text)' : '';
+    });
+  });
+</script>
+</body>
+</html>
